@@ -1,25 +1,23 @@
-# Interview Screening Workflow
+# Interview Screening Workflow (claude-subscription branch)
 
 ## Project context
-- Workflow: multi-model technical interview screening pipeline (Anthropic API)
+- Workflow: multi-model technical interview screening pipeline
 - Sample inputs: TWINT Senior Software Engineer JD, candidate CV
-- Stack: `anthropic` Python SDK
-- Python 3.11+  |  python env at: /opt/homebrew/bin/python3
+- Runs entirely inside this interactive Claude Code session — billed
+  against your Claude subscription, not the metered Anthropic API. No
+  Python, no `ANTHROPIC_API_KEY`. For the API-key/metered-billing version
+  with testable Python scripts, see the `main` branch.
 
 ## Constraints  <- hard guardrails
-- NEVER commit ANTHROPIC_API_KEY to git — read from environment only
-- ALWAYS route by task complexity: Haiku for triage, Sonnet for analysis, Opus for final decisions (see `common.route`)
-- Extended/adaptive thinking calls MUST omit `temperature` — the API raises 400 if both are set
-- Log token usage for every stage that calls the API
-- Never hardcode paths - use pathlib.Path
-- Always use tests; mock the Anthropic client, never call the live API in tests
+- NEVER shell out to the Anthropic API from this branch — all model work happens via Task-tool subagents in this session
+- ALWAYS route by task complexity via the matching subagent: `haiku-agent` for extraction/triage, `sonnet-agent` for analysis, `opus-agent` for final calibration (see `.claude/agents/`)
+- Never hardcode paths in subagent instructions — always relative to the project root
+- Skills write intermediate state to `screening/` and final output to `results/` so later skills/subagents can pick it up by reading those files
 
 ## Code conventions
-- Type hints on all functions
-- Docstrings: NumPy format
-- Shared model routing / JSON parsing lives in `common.py` — do not duplicate
+- No production Python on this branch — pipeline logic lives entirely in `.claude/skills/*/SKILL.md` and `.claude/agents/*.md`
+- Keep subagent instructions self-contained: input files to read, exact output schema, exact output path
 
 ## Available commands
-- Test: `python3 -m pytest tests/`
-- Run full pipeline (needs ANTHROPIC_API_KEY set):
-  `python3 extract_screen.py && python3 analyze_gaps.py && python3 recommend.py && python3 interview_brief.py && python3 calibrate.py`
+- Run the full pipeline: open this folder, run `claude`, then in sequence:
+  `/extract-screen` -> `/analyze-gaps` -> `/recommend-and-calibrate`

@@ -2,8 +2,7 @@
   "model": "opusplan",
   "permissions": {
     "allow": [
-      "Bash(python3*)",
-      "Bash(/opt/homebrew/bin/python3*)"
+      "Task"
     ]
   }
 }

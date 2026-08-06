@@ -3,8 +3,9 @@ name: analyze-gaps
 description: >
   Run a multi-turn skills-gap analysis between the job description and
   the extracted candidate profile. Invoke after extract-screen has
-  produced a passing triage.
-allowed-tools: [Read, Bash(python3:*), Write]
+  produced a passing triage. Runs entirely inside this interactive
+  session — no ANTHROPIC_API_KEY required.
+allowed-tools: [Task, Read, Write]
 ---
 
 # Analyze Gaps Skill
@@ -13,15 +14,17 @@ allowed-tools: [Read, Bash(python3:*), Write]
 - Triage result:
   !`cat screening/triage.json 2>/dev/null || echo "extract-screen not run yet"`
 
-- Candidate profile:
-  !`cat screening/profile.json 2>/dev/null || echo "extract-screen not run yet"`
-
 ## Steps
 1. If `triage.json` shows `"fail"`, stop and confirm with the user before continuing.
-2. Run: `python3 analyze_gaps.py`
-3. The script must:
-   - Turn 1 (Sonnet): identify the top 3 skills gaps between JD and CV.
-   - Turn 2 (Sonnet, same history): ask whether the most critical gap disqualifies the candidate.
-   - Save prose -> screening/gap_analysis.md
-   - Save raw turns + full history -> screening/gap_analysis.json
-4. Print the top gaps and the disqualification verdict.
+2. Spawn a `sonnet-agent` subagent (Task tool) with this instruction:
+   > Read `data/raw/job_description.txt` and `data/raw/candidate_cv.md`.
+   > Step 1: identify the top 3 skills gaps between the JD requirements and
+   > this candidate — be specific and evidence-based, under 200 words.
+   > Step 2: given that analysis, decide whether the most critical gap
+   > disqualifies the candidate — reply in 3 bullet points.
+   > Write both steps to `screening/gap_analysis.md` under headers
+   > `## Top gaps` and `## Disqualification check`. Also write
+   > `screening/gap_analysis.json` as `{"turn1": "<step 1 text>", "turn2":
+   > "<step 2 text>"}`.
+   > Report back the top gaps and the disqualification verdict.
+3. Print the top gaps and the disqualification verdict from the subagent's report.
