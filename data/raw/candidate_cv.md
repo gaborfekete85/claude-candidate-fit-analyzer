@@ -35,6 +35,12 @@ Generative AI & Machine Learning  |  Large Language Models (LLMs)  |  Retrieval-
 - Professional Certificate in AI & Machine Learning
 
 ## Professional Experience
+### AI Engineer — Independent Projects | 2025 Jul – Present
+- Designing and building hands-on production-style systems on top of LLM APIs (Anthropic Claude, OpenAI) in Python and TypeScript — model routing across model tiers, structured extraction, extended/adaptive thinking, streaming.
+- Building retrieval-augmented generation (RAG) pipelines and multi-agent orchestration patterns end-to-end, including Model Context Protocol (MCP) servers connecting agents to real tools and data sources.
+- Working daily with Claude Code and Codex as primary AI-assisted development tools, applying agentic coding workflows across real projects.
+- Documenting architecture decisions and outcomes as case studies published at feketegabor.com/portfolio.
+
 ### Lead Developer — Fintama AG | 2022 Jun – 2025 Jul | Customer: Julius Baer
 - Drove daily meeting routines — stand-ups and syncs that kept the team aligned and surfaced blockers early.
 - Maintained continuous synchronization and negotiation with solution architects to align solution blueprints with evolving requirements and ensure architectural consistency.
