@@ -22,9 +22,18 @@ allowed-tools: [Task, Read, Write]
    > this candidate — be specific and evidence-based, under 200 words.
    > Step 2: given that analysis, decide whether the most critical gap
    > disqualifies the candidate — reply in 3 bullet points.
-   > Write both steps to `screening/gap_analysis.md` under headers
-   > `## Top gaps` and `## Disqualification check`. Also write
-   > `screening/gap_analysis.json` as `{"turn1": "<step 1 text>", "turn2":
-   > "<step 2 text>"}`.
-   > Report back the top gaps and the disqualification verdict.
-3. Print the top gaps and the disqualification verdict from the subagent's report.
+   > Step 3: list the specific skills/technologies/requirements the JD
+   > states as important that are absent from the candidate's background —
+   > short phrases (2-5 words each), not full sentences. Empty list if
+   > nothing is missing.
+   > Write all three to `screening/gap_analysis.md` under headers
+   > `## Top gaps`, `## Disqualification check`, and `## Missing skills`
+   > (as a bullet list). Also write `screening/gap_analysis.json` as
+   > `{"turn1": "<step 1 text>", "turn2": "<step 2 text>", "missing_skills":
+   > [string]}`.
+   > Report back the top gaps, the disqualification verdict, and the
+   > missing skills list.
+3. Read `screening/gap_analysis.json` yourself and print its full contents
+   to the console verbatim, so the gaps are visible at a glance without
+   opening the file. Then summarize the top gaps, disqualification
+   verdict, and missing skills in prose.
