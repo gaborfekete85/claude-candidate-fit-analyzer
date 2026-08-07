@@ -20,4 +20,5 @@
 
 ## Available commands
 - Run the full pipeline: open this folder, run `claude`, then in sequence:
-  `/extract-screen` -> `/analyze-gaps` -> `/recommend-and-calibrate`
+  `/fetch-job-description <url>` (optional, step 0) -> `/extract-screen` -> `/analyze-gaps` -> `/recommend-and-calibrate`
+- `/fetch-job-description` only works on publicly accessible job postings — login-gated pages (most LinkedIn links) need the text pasted into `data/raw/job_description.txt` manually instead

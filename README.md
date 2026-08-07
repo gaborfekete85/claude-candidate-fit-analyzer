@@ -11,6 +11,7 @@ Anthropic API. No `ANTHROPIC_API_KEY`, no Python, no pip install.
 
 ## Pipeline
 
+0. **fetch-job-description** (`haiku-agent`, optional) — fetch a public job posting URL and extract just the JD text into `data/raw/job_description.txt`. Skip this and paste the text yourself if the posting is login-gated (most LinkedIn links).
 1. **extract-screen** (`haiku-agent`) — extract a structured candidate profile, run a pass/fail triage against the minimum bar
 2. **analyze-gaps** (`sonnet-agent`) — identify the top skills gaps and whether the most critical one disqualifies the candidate
 3. **recommend-and-calibrate** (`sonnet-agent` x2 in parallel, then `opus-agent`) — produce a hiring recommendation and interviewer brief in parallel, then a senior calibration pass
@@ -36,13 +37,14 @@ than an API key.
 
 ## Usage
 
-1. Put the job posting text in `data/raw/job_description.txt` and the candidate's CV in `data/raw/candidate_cv.md`.
+1. Put the candidate's CV in `data/raw/candidate_cv.md`.
 2. From the project folder, start an interactive session:
    ```bash
    claude
    ```
-3. Run the three stages in order:
+3. Get the job description in place, then run the pipeline in order:
    ```
+   /fetch-job-description https://company.com/careers/some-role   # or paste text into data/raw/job_description.txt yourself
    /extract-screen
    /analyze-gaps
    /recommend-and-calibrate
