@@ -1,59 +1,60 @@
-# Screening Summary — Gabor Fekete → Sygnum Bank, Senior Software Engineer (AI Hub)
+# Screening Summary — Gabor Fekete → Exeon Analytics, Senior AI Engineer
 
-> Rerun after the CV was updated to add an "AI Engineer — Independent Projects" role (Jul 2025–present) covering LLM APIs, TypeScript, RAG, MCP, multi-agent orchestration, and daily Claude Code/Codex use. This supersedes the prior run's summary, which was based on an earlier CV version that failed triage.
+> Supersedes the prior Sygnum-scoped summary. Different employer/JD entirely (Exeon Analytics — Swiss cybersecurity analytics vendor, NDR/UEBA products, remote-first Switzerland/Germany).
 
 ## Final verdict
-**Hire (advance) — but with confidence downgraded from 0.68 to ~0.55, and the next step downgraded from a system-design panel to a technical screen.**
-**Next step:** a depth-verification technical screen on TypeScript and RAG internals *before* committing a system-design panel — if that depth isn't there, the panel is wasted.
+**Conditional advance to one 60-minute technical screen** (gated on a 15-minute interviewer pre-read of the candidate's portfolio), scoped explicitly as **Senior AI Engineer (IC)** — not the JD's "lead AI initiatives / define best practices / mentor" framing.
+- Confidence in advancing to one screen: **0.7**
+- Confidence he clears a senior-with-leadership bar: **0.25**
+
+**Open policy question the pipeline can't resolve on its own:** does the JD's "5+ years of experience in software or ML engineering, with a strong focus on NLP, LLMs, or applied AI" mean 5+ years engineering *plus* a current AI focus (lenient — he passes), or 5+ years of AI-focused work specifically (strict — his ~13-month AI record is a 4x shortfall and fails outright)? The hiring manager needs to answer this before spending interview time.
 
 ## Pipeline trail
-1. **Triage** — PASS. The updated CV's independent-projects entry closes the previous run's core gaps (TypeScript, MCP, RAG, agent orchestration, Claude Code/Codex).
-2. **Gap analysis** — no foundational gaps remain; residual gaps are second-order: no Azure, no named vector store/hybrid-search/eval-metrics depth in the RAG work, and the AI/LLM track (~13 months) hasn't yet overlapped with the regulated-banking track (pre-AI-pivot). Not disqualifying — assessed as a closeable maturity gap.
-3. **Recommendation (sonnet-agent)** — `hire`, confidence 0.68, `proceed_to_system_design`.
-4. **Calibration (opus-agent)** — `revise`. Kept the "advance" call but rejected the supporting evidence and downgraded confidence and next-stage.
+1. **Triage** — PASS. Bar: 5+ yrs software/ML with LLM/applied-AI focus, hands-on LLM app building, Python + LangChain/LlamaIndex, full ML lifecycle, cybersecurity as a plus.
+2. **Gap analysis (opus-agent)** — not disqualifying but unverified: entire AI claim rests on ~13 months of unpaid, self-assessed solo work with no eval harness, no metrics, no third-party validation.
+3. **Recommendation (sonnet-agent)** — `hold`, confidence 0.55, `needs_closer_look`.
+4. **Calibration (opus-agent)** — `revise`. Kept the core instinct (evaluation-systems evidence is genuinely missing) but found the recommendation's supporting evidence was built on a broken chain.
 
 ## What calibration changed
-- **Inverted TypeScript assessment (the most consequential error).** The recommendation listed "Strong TypeScript + Java + Python combination" as a strength. TypeScript actually appears exactly once in the whole CV, in a single Independent Projects bullet, and is absent from Core Skills (which lists Python instead). ~13 months of self-directed, unverifiable work is not a strength for the role's stated primary production language — it's the single biggest gap, more consequential than the Azure gap the recommendation led with (Azure is a learnable platform delta for someone AWS-certified; primary-language depth isn't something a senior hire ramps into).
-- **Factually wrong gap.** The recommendation claimed "No React or other frontend framework experience mentioned." The CV's Core Skills line explicitly ends with "Frontend – React / React Native." The defensible criticism is the opposite: React is an unevidenced keyword, not an absent one. This is the same `key_skills`-dropping extraction bug flagged in the prior run, still recurring.
-- **Banking tenure inflated.** Recommendation claimed "5+ years" regulated banking; actual is 4.0 years (Julius Baer 3y1m + UBS 11m). Inherited from `gap_analysis.json`, which separately overstated "15+ years in banking/finance" by conflating total career length with banking-specific tenure.
-- **Unassessed domain mismatch.** Sygnum is a digital-asset bank with a self-described "crypto-native team," and the JD closes on blockchain passion. The CV has zero blockchain/crypto/digital-asset content — neither the gap analysis nor the recommendation ever flagged this.
-- **Root cause identified: evidence laundering.** The CV's self-declared "Core Skills" keyword list was extracted into `profile.json`'s `key_skills` and then cited downstream as demonstrated competency. Deep Learning, Reinforcement Learning, PyTorch, TensorFlow, scikit-learn, and Foundation Model Fine-Tuning all appear as claimed skills with zero corresponding experience bullets anywhere in the CV. No upstream stage flagged that asymmetry before it became confidence.
+- **Pipeline defect confirmed:** per `recommend-and-calibrate`'s own SKILL.md, the recommendation writer reads only `profile.json` and `gap_analysis.json` — it never reads the CV directly, so it inherited every upstream extraction error without a chance to catch them.
+- **Hallucinated field became a claimed strength.** `profile.json` asserts `"primary_language": "Python"`. The CV never says this — Python is one item in a 30-item skills line plus a single 2025 side-project bullet, against 15 years of Java/Oracle. The recommendation turned this into strength #4 ("Python listed as primary language... transition underway"), directly contradicting its own gap analysis, which correctly said Python "never appears in a professional delivery role."
+- **"15 years" is unverified and contradicted by the CV's own timeline** — documented roles only start Dec 2016 (~8 years across a 9.7-year span, ~20 months of unexplained gaps, 2010–2016 entirely blank). "Clears the seniority bar decisively" rested on an unchecked self-report.
+- **Two gaps were mis-weighted.** Cybersecurity is explicitly "a plus" in the JD; the recommendation treated its absence as material. "No third-party artifacts to corroborate" is false — the CV cites published case studies at feketegabor.com/portfolio; nobody checked.
+- **Two real risks were dropped.** (1) Environment mismatch: every role is enterprise banking via consultancies (EPAM/UBS, Fintama/Julius Baer) — zero product-company or scale-up experience, against a JD that explicitly wants both; the recommendation cited this background as a strength instead. (2) The CV claims deep learning, RL, and foundation model fine-tuning with zero supporting bullets — for a role whose job is defining honest evaluation standards, that's a first-order credibility risk, not a formatting nit.
+- **Corrections in the candidate's favor:** "Opencode/Openterminal familiarity" was scored as missing, but the JD names those as *example* frameworks — daily Claude Code/Codex use is a direct peer, so this requirement is substantially met. Also uncredited by every stage: Killwangen AG, ~20 min from the Zurich office, EU national on a Swiss B permit — zero relocation/authorization friction for a Switzerland-or-Germany role.
 
 ## Red flags
-- TypeScript strength claim is inverted — actual evidence is thin and unverifiable (~13 months, self-directed, no employer/third-party validation).
-- React gap claim is factually false (same recurring extraction bug as the prior run).
-- Banking tenure inflated (~5 yrs claimed vs. 4.0 yrs actual; a separate upstream claim of "15+ years in banking" overstated by ~11 years).
-- Sygnum's crypto-native/digital-asset domain fit is entirely unassessed — CV has zero blockchain/crypto content.
-- Nearly all AI/LLM evidence sits in ~13 months of unemployed, self-attested independent work (`open_source_contributions: false`) with no third-party validation.
-- "15+ years" seniority baseline is unverified against documented employment (starts Dec 2016); undocumented periods 2010–2016, Nov 2019–Nov 2020, Oct 2021–Jun 2022.
-- Credential softness: JHU Agentic AI is in-progress; "Professional Certificate in AI & Machine Learning" names no issuer; AWS SAA has no shown issue date (lapses after 3 years).
-- Mild tension: JD wants someone who avoids "defaulting to a framework," while the candidate's only formal agent credential is LangChain/LangGraph Academy — worth probing, not disqualifying.
-- **Process:** the candidate is the operator of the system running this evaluation. This is a self-screen and must not be represented as an independent third-party assessment.
+- Entire AI/LLM claim rests on ~13 unverified, self-assessed, unpaid months layered on a 15-year unrelated JVM/Spring Boot career.
+- No evidence anywhere of the JD's most-emphasized deliverable: LLM evaluation systems with production monitoring.
+- `primary_language: "Python"` in `profile.json` is not supported by the CV and propagated into the recommendation as a strength.
+- "15+ years" seniority claim is a self-report; CV's own documented timeline supports ~8 years with unexplained gaps.
+- PyTorch/TensorFlow/scikit-learn/fine-tuning/RL/deep-learning claims have zero corroborating experience bullets — a credibility risk for a role defining evaluation/safety standards.
+- Zero product-company or scale-up experience — every role is enterprise banking via consultancies, against a JD explicitly wanting a fast-paced product environment.
+- No cybersecurity/NDR/UEBA domain experience (JD marks this "a plus," not required — don't over-weight it, but it's real ramp-up time for a role embedded with security analysts).
 
 ## Green flags
-- Explicit daily hands-on use of Claude Code and Codex — a named JD requirement most senior candidates won't have.
-- Genuine MCP server-building experience — an explicit JD stand-out differentiator.
-- 15 years of deep, employer-verified Java/Spring Boot engineering with TDD discipline (JUnit, Mockito, Testcontainers) and full lifecycle ownership.
-- Four years inside Swiss/US regulated banks (Julius Baer, UBS), including Technical Excellence group membership and high-risk POC work — real regulated-industry credibility, correctly counted at 4 years, not 5+.
-- Strong systems/ops substrate matching the JD's "think in systems" emphasis: microservices, Kubernetes, containerization, CI/CD, Kafka, observability (Grafana, Kibana, Datadog).
-- AWS Certified Solutions Architect — makes the Azure gap a learnable platform delta rather than a structural weakness.
-- Current, specific LLM-engineering depth (model routing across tiers, structured extraction, streaming, extended thinking) suggesting real engagement, not just surface familiarity.
-- Zurich-corridor local with a Swiss B permit — no relocation/work-authorization friction.
-- Structural insight carried forward from the recommendation: regulated-banking discipline and hands-on LLM engineering both exist in this candidate's history but have never overlapped — the right thing to probe, not a disqualifier.
+- 15 years of genuine, deep production engineering (Java/Spring Boot, Kubernetes, CI/CD, Kafka, observability) — real scaffolding for productionizing AI even if not yet applied to it.
+- Independent AI work genuinely touches nearly every technology the JD names: RAG, MCP, multi-agent orchestration, LangChain/LangGraph.
+- Published case-study artifacts at feketegabor.com/portfolio — actual third-party-visible evidence that should be reviewed before the screen, not dismissed as absent.
+- Daily Claude Code/Codex use is a direct match for the JD's named "Opencode/Openterminal or similar" requirement.
+- Zero work-authorization or relocation friction: Killwangen AG, Swiss B permit, ~20 min from Zurich, for a Switzerland-or-Germany remote-first role.
+- AWS Certified Solutions Architect; strong ML-adjacent production-ops track record.
 
-## Recommended technical screen (45 min) — resolve before any system-design round
-1. Walk through the architecture of the independent AI project(s) end-to-end: vector store choice, chunking/embedding strategy, evaluation/retrieval metrics, and specific agent design patterns used (ReAct, routing, planning) — verify depth vs. keyword familiarity.
-2. Live TypeScript coding segment building a small agent against an LLM API, since this is the JD's stated primary production language and the CV's weakest verified area.
-3. How compliance/audit-trail/access-control discipline from the banking years would transfer to LLM/agent systems, given the two tracks have never overlapped.
-4. Direct check on the "15+ years" and banking-tenure framing, and on the fine-tuning/deep learning/RL/PyTorch/TensorFlow claims that have no corresponding experience bullets.
+## Recommended technical screen (60 min, after a 15-min interviewer portfolio pre-read)
+1. Have the interviewer actually read the feketegabor.com/portfolio case studies before the screen — that's the cheapest available primary evidence on the eval-harness question and nobody in the pipeline used it.
+2. Walk through a specific eval harness built, its metrics, and retrieval-quality numbers from the independent RAG/agent work.
+3. A concrete production failure diagnosed and fixed in a running LLM system — forces evidence beyond self-assessment.
+4. Direct check on the deep-learning/RL/fine-tuning/PyTorch/TensorFlow claims — do they survive a specific technical question, given zero supporting experience bullets.
+5. Explicitly scope the conversation as IC-level fit first; only extend into the "lead/define/mentor" framing if (2)–(4) hold up.
 
-**If TypeScript/RAG depth doesn't hold up under (1)–(2), reconsider before a system-design panel. If it does, this becomes a stronger hire than 0.55 confidence suggests.**
+**If the deep dive comes back empty on evaluation/monitoring specifics, the realistic fit is mid-level AI engineer or platform/integration hire — not Senior AI Engineer leading NDR/UEBA AI initiatives.**
 
 ## Process notes
-- The CV's contact details match this PAI instance's own principal identity — this run is a self-assessment of the operator's own application, not an arms-length hiring review. Read the output as application-fit guidance, not an independent verdict.
-- **Recurring pipeline defect:** `screening/profile.json`'s `key_skills` extraction has now dropped React/React Native from the CV in every run so far, despite it being explicitly listed. This directly caused a factually wrong gap in this run's recommendation. Worth fixing the `haiku-agent` extraction prompt if the pipeline continues to be used.
-- Two skill-file bugs found and fixed at invocation time in earlier runs: `extract-screen`'s hardcoded Java-only minimum bar (fixed in SKILL.md), and `recommend-and-calibrate`'s interview-brief step hardcoded to a "distributed-systems tools" framing (corrected again this run, not yet fixed in SKILL.md).
-- `.claude/CLAUDE.md` still describes the sample input as a "TWINT Senior Software Engineer JD" while `data/raw/job_description.txt` is the Sygnum JD — still unaddressed.
+- The CV's contact details match this PAI instance's own principal identity — this run is a self-assessment of the operator's own application, not an arms-length hiring review.
+- **Bug fixed this run:** `results/interview_brief.md` had leaked `</content>`/`</invoke>` tags from a malformed tool call — removed.
+- **Bug corrected at invocation time (again):** `recommend-and-calibrate`'s interview-brief subagent is still hardcoded in SKILL.md to a "distributed-systems tools" framing; corrected manually for this run, not yet fixed in the file itself.
+- **Structural pipeline defect confirmed by calibration:** the recommendation writer never reads the CV directly — only `profile.json`/`gap_analysis.json` — so it has no way to catch upstream extraction errors (like the unsupported `primary_language: "Python"` field). Worth having the recommendation step read the CV directly, not just derived JSON.
+- This run also changed `analyze-gaps` to spawn `opus-agent` instead of `sonnet-agent`; the agent itself flagged persona/framing mismatch mid-task (its fixed calibration-reviewer persona vs. a plain gap-analysis task) — worth checking whether that model choice was intentional.
 
 ## Files
 - `screening/profile.json`, `screening/triage.json`, `screening/gap_analysis.{md,json}`
