@@ -8,7 +8,7 @@ description: >
   Runs entirely inside this interactive session — no
   ANTHROPIC_API_KEY required.
 disable-model-invocation: false
-allowed-tools: [Task, Read, Write, mcp__Claude_Browser__preview_start, mcp__Claude_Browser__get_page_text]
+allowed-tools: [Task, Read, Write, Bash(curl:*), mcp__Claude_Browser__preview_start, mcp__Claude_Browser__get_page_text]
 context: fork
 ---
 
@@ -21,8 +21,6 @@ URL instead of pasted text.
 routes fetched content through an internal summarizing model before
 returning it — even with an explicit "return this verbatim" instruction,
 it still paraphrases, condenses, and invents its own section headers.
-Use the Browser tool instead, which extracts the actual rendered page
-text with no LLM rewriting step in between.
 
 ## Steps (execute in order)
 1. Treat `$ARGUMENTS` as the job posting URL. If empty, ask the user for the URL before proceeding.
@@ -38,26 +36,45 @@ text with no LLM rewriting step in between.
      `/jobs-guest/jobs/api/jobPosting/<id>` URL).
    - Rewrite the URL to: `https://www.linkedin.com/jobs-guest/jobs/api/jobPosting/<id>`
    - Non-LinkedIn URLs pass through unchanged.
-3. Open the URL yourself with `mcp__Claude_Browser__preview_start`
-   (pass the URL directly), then call `mcp__Claude_Browser__get_page_text`
-   to get the actual rendered page text — this is the raw, verbatim
-   content, not a model's summary of it.
-4. Write that raw text to a scratch file: `screening/_raw_fetch.txt`.
-5. Spawn a `haiku-agent` subagent (Task tool) with this instruction:
-   > Read `screening/_raw_fetch.txt`. It is the verbatim text of a
-   > fetched web page. Extract ONLY the actual job posting content —
-   > title, company, location, compensation, responsibilities,
-   > requirements, benefits — keeping the original wording, section
-   > names, and structure exactly as they appear. Do NOT paraphrase,
-   > summarize, condense, or invent your own headers.
+3. **Primary fetch method — `curl` (Bash tool), portable, works headless:**
+   `curl -sL "<url>"`, saved to `screening/_raw_fetch.html`. This is
+   plain server-rendered HTML with no LLM interpretation involved.
+4. Check the fetched HTML: if it's a sizeable document containing real,
+   readable job-posting text (headings, paragraphs, requirements),
+   proceed with it. If it looks like an empty JS-application shell
+   (very short, mostly `<script>`/`<style>` tags, no real visible
+   text — some job boards genuinely need client-side rendering) AND
+   the Browser tool is available in this session, fall back to
+   `mcp__Claude_Browser__preview_start` + `mcp__Claude_Browser__get_page_text`
+   instead, and save its output to `screening/_raw_fetch.txt`. If
+   neither produces real content, stop and report failure to the user
+   rather than writing a login page or empty shell.
+5. Spawn a `haiku-agent` subagent (Task tool) with this instruction (do
+   NOT pre-strip the HTML tags yourself — regex-based tag stripping
+   breaks on real-world markup with multi-line tags and hidden
+   sign-in/modal dialogs baked into the page source; Haiku reliably
+   parses through raw HTML noise on its own when told what to look
+   for):
+   > Read `screening/_raw_fetch.html` (or `screening/_raw_fetch.txt` if
+   > that's what exists instead). It is the raw fetched content of a web
+   > page — if HTML, it's full of tags, classes, hidden modal dialogs,
+   > and script/style content you should ignore.
+   > Extract ONLY the actual job posting content that a real visitor
+   > would see — title, company, location, compensation,
+   > responsibilities, requirements, benefits — keeping the original
+   > wording, section names, and structure exactly as they appear in the
+   > visible page text. Do NOT paraphrase, summarize, condense, or
+   > invent your own headers.
    > Strip only clearly non-posting site chrome: navigation menus,
    > cookie banners, "Apply / Save / Report this job" buttons, "See who
    > has hired/applied", "Referrals increase your chances...", related
-   > or similar job listings, and login/sign-in prompts.
-   > If the page content is a login wall, paywall, or otherwise not a
-   > real job posting (no responsibilities/requirements text present at
-   > all) — do NOT write anything. Instead report back that the URL
-   > isn't directly accessible and why.
+   > or similar job listings, and login/sign-in prompts (including
+   > hidden sign-in modal content embedded in the page source, e.g. "Sign
+   > in to access AI-powered advice").
+   > If the actual visible page content is a login wall, paywall, or
+   > otherwise not a real job posting (no responsibilities/requirements
+   > text present at all) — do NOT write anything. Instead report back
+   > that the URL isn't directly accessible and why.
    > Otherwise, write the cleaned (but still verbatim) job description
    > text to `data/raw/job_description.txt`, overwriting any existing
    > content.
@@ -69,7 +86,8 @@ text with no LLM rewriting step in between.
 
 ## Constraints
 - No `ANTHROPIC_API_KEY` needed — this uses your interactive session's subscription-billed usage
-- Requires the Browser tool to be available in this Claude Code environment (it's part of this interactive app; a bare terminal `claude` session without that MCP server configured won't have it — in that case, paste the job text manually instead of using this skill)
+- Primary fetch method (`curl`) works anywhere, including headless/server environments — no GUI or Browser MCP server required. The Browser tool is only a fallback for job boards that need client-side JS rendering, and requires this interactive app; if it's unavailable and `curl` alone doesn't return real content, paste the job text manually instead
 - **LinkedIn specifically**: the normal job page requires a login session, so this skill rewrites LinkedIn URLs to `jobs-guest/jobs/api/jobPosting/{id}` — the unauthenticated "guest" endpoint that backs LinkedIn's own public, search-engine-indexable job pages. This is a known-working technique, not something LinkedIn documents or endorses as a public API. LinkedIn's User Agreement (§8.2) prohibits automated data extraction generally, regardless of whether a given endpoint happens to require login — this project uses it only for single, user-initiated lookups of one job at a time, never bulk or repeated crawling. If LinkedIn changes or removes this endpoint, or you want to stay strictly within documented API surfaces, paste the job text manually instead.
 - If the subagent reports it couldn't access real job content, stop and tell the user rather than leaving stale or empty data in place
-- `screening/_raw_fetch.txt` is a temporary scratch file (gitignored) — it's overwritten on every run, not a persistent artifact
+- `screening/_raw_fetch.html` and `screening/_raw_fetch.txt` are temporary scratch files (gitignored) — overwritten on every run, not persistent artifacts
+- Feeding `haiku-agent` raw HTML instead of pre-stripped text costs more (~2.6x the tokens, ~2.3x the latency in testing) than a clean-text input would — worth it here for reliability, since the alternative (regex tag-stripping) silently produced broken output on real pages

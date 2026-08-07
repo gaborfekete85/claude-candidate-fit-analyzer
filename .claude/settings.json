@@ -2,7 +2,8 @@
   "model": "opusplan",
   "permissions": {
     "allow": [
-      "Task"
+      "Task",
+      "Bash(curl:*)"
     ]
   }
 }

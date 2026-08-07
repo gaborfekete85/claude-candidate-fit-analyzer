@@ -21,6 +21,7 @@ htmlcov/
 
 # Scratch files
 screening/_raw_fetch.txt
+screening/_raw_fetch.html
 
 # OS
 .DS_Store
