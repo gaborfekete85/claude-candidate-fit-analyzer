@@ -21,4 +21,4 @@
 ## Available commands
 - Run the full pipeline: open this folder, run `claude`, then in sequence:
   `/fetch-job-description <url>` (optional, step 0) -> `/extract-screen` -> `/analyze-gaps` -> `/recommend-and-calibrate`
-- `/fetch-job-description` only works on publicly accessible job postings — login-gated pages (most LinkedIn links) need the text pasted into `data/raw/job_description.txt` manually instead
+- `/fetch-job-description` works on public job boards directly, and on LinkedIn via the unauthenticated `jobs-guest/jobs/api/jobPosting/{id}` endpoint (see the skill's Constraints section for why that's a known-working technique, not a documented LinkedIn API, and used only for single lookups)

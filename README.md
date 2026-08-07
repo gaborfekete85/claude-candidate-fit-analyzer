@@ -11,7 +11,7 @@ Anthropic API. No `ANTHROPIC_API_KEY`, no Python, no pip install.
 
 ## Pipeline
 
-0. **fetch-job-description** (`haiku-agent`, optional) — fetch a public job posting URL and extract just the JD text into `data/raw/job_description.txt`. Skip this and paste the text yourself if the posting is login-gated (most LinkedIn links).
+0. **fetch-job-description** (`haiku-agent`, optional) — fetch a job posting URL and extract just the JD text into `data/raw/job_description.txt`. Works on public job boards directly, and on LinkedIn via its unauthenticated guest job-posting endpoint (see the skill's own Constraints section for the caveat on that — it's a known-working technique, not a documented API, used only for single lookups).
 1. **extract-screen** (`haiku-agent`) — extract a structured candidate profile, run a pass/fail triage against the minimum bar
 2. **analyze-gaps** (`sonnet-agent`) — identify the top skills gaps and whether the most critical one disqualifies the candidate
 3. **recommend-and-calibrate** (`sonnet-agent` x2 in parallel, then `opus-agent`) — produce a hiring recommendation and interviewer brief in parallel, then a senior calibration pass
