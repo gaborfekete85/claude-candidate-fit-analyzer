@@ -19,6 +19,9 @@ htmlcov/
 .env
 .env.*
 
+# Scratch files
+screening/_raw_fetch.txt
+
 # OS
 .DS_Store
 

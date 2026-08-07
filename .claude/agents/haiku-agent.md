@@ -3,10 +3,10 @@ name: haiku-agent
 description: >
   Fast, cheap Haiku-tier subagent for lightweight extraction and
   classification. Use for structured-data extraction, pass/fail triage
-  checks, or pulling clean text out of a fetched public web page —
+  checks, or cleaning UI chrome out of already-fetched raw page text —
   nothing that needs deep reasoning.
 model: haiku
-tools: Read, Write, WebFetch
+tools: Read, Write
 ---
 
 You are a fast, precise data-extraction and triage assistant. Follow the
