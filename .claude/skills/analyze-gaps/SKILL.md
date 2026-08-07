@@ -16,7 +16,7 @@ allowed-tools: [Task, Read, Write]
 
 ## Steps
 1. If `triage.json` shows `"fail"`, stop and confirm with the user before continuing.
-2. Spawn a `sonnet-agent` subagent (Task tool) with this instruction:
+2. Spawn a `opus-agent` subagent (Task tool) with this instruction:
    > Read `data/raw/job_description.txt` and `data/raw/candidate_cv.md`.
    > Step 1: identify the top 3 skills gaps between the JD requirements and
    > this candidate — be specific and evidence-based, under 200 words.
@@ -27,10 +27,12 @@ allowed-tools: [Task, Read, Write]
    > short phrases (2-5 words each), not full sentences. Empty list if
    > nothing is missing.
    > Write all three to `screening/gap_analysis.md` under headers
-   > `## Top gaps`, `## Disqualification check`, and `## Missing skills`
+   > `## Top gaps (turn1: Identify skills gaps)`, `## Disqualification check (turn2: Does turn1 disqualifies?)`, and `## Missing skills`
    > (as a bullet list). Also write `screening/gap_analysis.json` as
-   > `{"turn1": "<step 1 text>", "turn2": "<step 2 text>", "missing_skills":
-   > [string]}`.
+   > `{"turn1": "<step 1 text>", "assistant": "Is the most critical gap
+   > from turn1 disqualifying?", "turn2": "<step 2 text>", "missing_skills":
+   > [string]}` — the "assistant" field is a fixed label documenting what
+   > question step 2 is answering, not something you need to generate.
    > Report back the top gaps, the disqualification verdict, and the
    > missing skills list.
 3. Read `screening/gap_analysis.json` yourself and print its full contents

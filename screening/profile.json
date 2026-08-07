@@ -1,0 +1,32 @@
+{
+  "name": "Gabor Fekete",
+  "years_experience": 15,
+  "primary_language": "Python",
+  "key_skills": [
+    "Generative AI & Machine Learning",
+    "Large Language Models (LLMs)",
+    "Retrieval-Augmented Generation (RAG)",
+    "Foundation Model Fine-Tuning",
+    "Multi-Agent Orchestration",
+    "Model Context Protocol (MCP)",
+    "Claude Code & Codex",
+    "Python",
+    "TypeScript",
+    "PyTorch & TensorFlow",
+    "LangChain/LangGraph",
+    "Deep Learning",
+    "Reinforcement Learning",
+    "Java/Spring Boot",
+    "Microservices Architecture",
+    "Kubernetes",
+    "AWS Cloud Architecture",
+    "CI/CD Pipelines",
+    "Kafka",
+    "Test-Driven Development",
+    "Oracle SQL & JPA/Hibernate",
+    "Technical Leadership",
+    "Agile Methodologies"
+  ],
+  "open_source_contributions": false,
+  "seniority_level": "senior"
+}

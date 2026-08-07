@@ -1,66 +1,49 @@
-About the job
-About Sygnum
+80-100% | as soon as possible | Switzerland or Germany
 
-Sygnum is a global digital asset banking group, founded on Swiss and Singapore heritage. We empower professional and institutional investors, banks, corporates and DLT foundations to invest in digital assets with complete trust. Our team enables this through our institutional-grade security, expert personal service and portfolio of regulated digital asset banking, asset management, tokenization and B2B services.
+ 
 
+About Exeon:
 
+Exeon Analytics is a Swiss security analytics software vendor delivering holistic visibility, reliable detection, and actionable response across networks, identities, and applications. By combining AI-driven behavior analytics with expert-built detection logic, our solution uncovers hidden threats, reduces blind spots, and enables compliant, sovereign cyber defense.
 
-In Switzerland, Sygnum holds a banking licence and has CMS and Major Payment Institution Licences in Singapore. The group is also regulated in the established global financial hubs of Abu Dhabi and Luxembourg.
-
-
-
-We believe that the future has heritage. Our crypto-native team of banking, investment and digital asset technology professionals are building a trusted gateway between the traditional and digital asset economies that we call Future Finance. To learn more about how Sygnum’s mission and values are shaping this digital asset ecosystem, please visit sygnum.com and follow us on LinkedIn and X.
+At Exeon Swiss excellence meets a flexible, remote-first, and collaborative culture, supporting passionate, ambitious professionals devoted to solving cybersecurity challenges and driving continuous innovation.
 
 
 
-Our Values
+What your impact will be like:
 
-A key pillar of our success are the Sygnum values that define and unite us a team. We proudly call them our SYGN values:
+As a Senior AI Engineer, you will be a core member of our Development team and thus closely collaborate with our developers, data scientists as well as our cybersecurity professionals. You will take a leading role in designing, building, evaluating, and continuously improving Exeon’s AI projects that supports engineers, security analysts, and business stakeholders. You also will shape how AI capabilities are embedded across Exeon's product portfolio.
 
-S stands for the importance we hold in Seeking and seizing opportunities, and the way we take personal ownership for delivering results for our clients;
-Y represents the way we say Yes to maintaining the highest level of integrity and fairness in everything we do. Sygnumers always display confidence without attitude;
-G reminds us to always Grow and win together. We only succeed by supporting each other and challenging ourselves, and our team-mates, to reach for new heights;
-N is here for Nose for value because we are always looking to focus on what matters most to our clients, partners and team.
-Sygnum has one of the most diverse teams in the industry. Diversity plays a central role in keeping our work culture open, our teams productive and energised, and our solutions at the forefront of the industry. In the spirit of our SYGN value to “grow and win together”, we fully embrace an equal opportunity mindset in the way we onboard, develop and promote our team members.
+In particular, you will:
 
-
-
-About the role
-
-You will join our engineering team within the Client Lifecycle & Banking Value Stream, working closely with the AI & Data Analytics team to build the Sygnum AI Hub - our internal platform that brings agentic AI capabilities to every corner of the bank. Your work will span designing, building, and deploying AI-powered agents that transform how Sygnum operates across Client Lifecycle Management, Back-office operations, Productivity tooling, and Run-the-bank processes. As a senior software engineer, you will play a key role in building on top of foundational models (OpenAI, Anthropic Claude) using TypeScript, turning cutting-edge AI into production-grade solutions that are secure, reliable, and compliant with banking standards. A core part of your work will involve leveraging the Model Context Protocol (MCP) to connect AI agents with internal systems, APIs, and data sources - enabling agents to act on real banking workflows, not just generate text. You will shape how AI is adopted across the organization - not as a proof of concept, but as core infrastructure.
+Lead AI initiatives related to our NDR (Network Detection & Response) and UEBA (User and Entity Behavior Analytics) products
+Design and implement RAG pipelines, prompt engineering frameworks, and evaluation systems to ensure reliability and accuracy
+Collaborate closely with security analysts and domain experts to translate complex cybersecurity workflows into effective AI-assisted solutions
+Define and uphold best practices for AI development, including model evaluation, safety, and responsible deployment
+Mentor team members and contribute to building a strong AI engineering culture across the organization
 
 
+What you can expect from us:
 
-Our ideal candidate
+Exeon offers an open company culture that values and encourages diversity, teamwork and a growth mindset. Our goal is to provide our employees with an exciting, supportive and motivating environment for personal growth and career development while ensuring that our team maintains a healthy work-life balance. We strive to achieve this by offering:
 
-You are excited about building production AI systems in a regulated environment - not just prototyping, but shipping and operating. You understand what it takes to move an LLM-based application from proof-of-concept to a governed, compliant product — handling sensitive data, access controls, audit trails, and the operational discipline expected in regulated industries
-You have strong expertise in languages like Java, TypeScript and Phyton, with hands-on experience building applications on top of LLM APIs (OpenAI, Anthropic Claude, or similar)
-You understand agent design patterns - ReAct, routing agents, planning agents, multi-agent orchestration – as well as the Model Context Protocol (MCP) and can choose the right architecture for the problem rather than defaulting to a framework
-You have hands-on experience designing and operating RAG pipelines end-to-end — chunking, embeddings, vector stores (e.g., pgvector, OpenSearch, Azure AI Search), hybrid search, and grounded answers with citations. You know the common failure modes and how to mitigate them with evaluation sets and retrieval metrics, and you recognize when RAG is the right tool versus fine-tuning or agentic tool use.
-You think in systems: prompt engineering is one piece, but you care equally about reliability, observability, error handling, and user experience
-You understand API design, microservices architecture, and are comfortable with containerization, and cloud platforms (AWS and Azure) and you care about quality and security and bake those aspects into the software development lifecycle
-Experience and high motivation in the use of Claude Code, Codex or cursor similar tools
-You are comfortable taking ownership of the whole development lifecycle, from designing solutions to running the application in production and get motivated by new opportunities and challenges
-What will make you stand out
-
-Experience integrating with core banking systems and understanding of banking processes (payments, account management, client onboarding)
-Working experience with state-of-the-art frontend frameworks (React)
-Background in financial services or regulated industries
-Experience building or consuming MCP servers
+Value-Driven Culture: Work guided by our Exeon values (proactive problem-solving, curiosity, ambition, ownership, transparency and care for each other)
+Continuous Personal Growth: Benefit from our annual training budget dedicated to your professional development.
+Truly International Team: Join colleagues from diverse backgrounds across the globe.
+Company Events & Workshops: Connect with colleagues through regular team events and collaborative workshops.
+Remote‑First & Flexible Work: Enjoy remote‑first culture with hybrid options (office in Zürich) when it fits best.
+Family-Friendly Options: Part-time roles & enhanced maternity and paternity leave.
 
 
-Our Offer
+What makes a good person-job-fit:
 
-Joining Sygnum means being part of a dynamic, global team that is building a trusted gateway between the traditional and digital asset economies. Working at Sygnum, you will experience our fast-paced, exciting work environment that embraces meritocracy and collaboration and open communication. Alongside our ambitious long-term mission, we also come together for reaching important milestones and annual crypto-industry anniversaries like Bitcoin Pizza Day, and regularly celebrate together at themed company events as part of our journey to shape Future Finance.
+We are looking for a proactive, self-motivated and enthusiastic individual who’s comfortable in a high-paced scale-up environment and who shares our values. In addition, we are looking for certain requirements and skills to establish a good person-job-fit:
 
-
-
-Sygnum offers a comprehensive package of benefits for all team members. They include:
-
-Attractive combination of market salaries and entrepreneurial incentive scheme
-Flexible/Work at home policies
-Professional development via Mentoring and Buddy programs
-One-month fully paid sabbatical after five years of continuous employment
-
-
-If you are passionate about the potential of blockchain to shape Future Finance and your profile is a good fit for this position, please send us your CV today!
+Open, reliable and collaborative professional who enjoys working in teams and can take ownership over individual projects
+5+ years of experience in software or ML engineering, with a strong focus on NLP, LLMs, or applied AI
+Hands-on experience building and deploying LLM-powered applications (e.g., RAG systems, agents, fine-tuning pipelines)
+Proficiency in Python and familiarity with frameworks such as Opencode, Openterminal, LangChain, LlamaIndex, or similar
+Strong understanding of the full ML lifecycle — from prototyping to production monitoring
+Experience working in cross-functional teams, ideally in a fast-paced product company
+A plus: background in cybersecurity or network detection technologies
+Fluent English.

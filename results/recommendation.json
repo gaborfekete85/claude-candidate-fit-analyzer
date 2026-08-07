@@ -1,0 +1,21 @@
+{
+  "recommendation": "hold",
+  "confidence": 0.55,
+  "strengths": [
+    "15 years of software engineering experience clears the JD's 5+ year bar on raw tenure, with deep, verifiable production operations skills (Kubernetes, CI/CD, microservices, Kafka, AWS) that are directly relevant to 'full ML lifecycle from prototyping to production monitoring'",
+    "Self-directed AI portfolio covers exactly the JD's named technical surface: RAG pipelines, multi-agent orchestration, Model Context Protocol, LangChain/LangGraph, and prompt-engineering-adjacent tooling (Claude Code, Codex)",
+    "Technical leadership and Agile/cross-functional team background aligns with the mentoring and 'AI engineering culture' expectations of the role",
+    "Python listed as primary language alongside a JVM/Spring Boot core, suggesting the language transition is underway rather than starting from zero"
+  ],
+  "gaps": [
+    "The JD's 5+ year bar is written as 'focus on NLP, LLMs, or applied AI' -- the candidate's actual LLM/AI work spans roughly 13 months (since July 2025), self-directed and unpaid, with no employer, client, or team validation, versus 15 years of unrelated JVM/Oracle engineering",
+    "No evidence of deployed, evaluated LLM systems with users, scale, latency/cost data, or a regression/eval harness -- this is the JD's single most emphasized deliverable ('evaluation systems to ensure reliability and accuracy') and it appears nowhere in the profile",
+    "PyTorch, TensorFlow, fine-tuning, deep learning, and reinforcement learning appear only as skill-list/certificate items with no substantiating project, bullet, or outcome",
+    "Zero cybersecurity, NDR, or UEBA domain experience -- explicitly called out in the JD as 'a plus' but material for a role leading AI initiatives inside a security analytics product",
+    "No evidence of prompt engineering frameworks, AI safety/responsible-deployment practice, or production model monitoring for LLM systems specifically -- all listed as core JD responsibilities",
+    "No open-source contributions or other third-party artifacts to corroborate the self-reported AI skill set"
+  ],
+  "interview_stage": "needs_closer_look",
+  "key_question_for_next_stage": "Walk through one LLM system you built end-to-end: what was the evaluation harness (metrics, test set, how you measured retrieval/generation quality), what failure mode did you diagnose in a running system, and how did you fix and re-validate it?",
+  "rationale": "The candidate clears the seniority and general-engineering bar decisively and has self-directed exposure to nearly every technology the JD names, but the JD's central, most-emphasized responsibility -- designing and operating LLM evaluation systems and production monitoring -- has zero supporting evidence, and the entire applied-AI claim rests on about 13 unverified, self-assessed months layered on top of an otherwise unrelated 15-year JVM career; this is not disqualifying but must be pressure-tested with concrete, verifiable technical evidence before deciding between a Senior AI Engineer hire and a lower-scoped role."
+}
